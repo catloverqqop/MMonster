@@ -1,0 +1,4 @@
+[     422ms] [WARNING] Unrecognized feature: 'ambient-light-sensor'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     423ms] [WARNING] Unrecognized feature: 'vr'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     533ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     633ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2

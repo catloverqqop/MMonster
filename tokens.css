@@ -1,0 +1,26 @@
+:root {
+ --color-paper: #020706;
+ --color-panel: #071311;
+ --color-ink: #c3d2cd;
+ --color-muted: #91aaa2;
+ --color-accent: #a3d2c3;
+ --color-accent-ink: #06120e;
+ --color-focus: #b0e3d2;
+ --color-border: #3d5c52;
+ --color-control: rgb(2 7 6 / 55%);
+ --color-hover: rgb(32 58 48 / 85%);
+ --color-clear: rgb(2 7 6 / 0%);
+ --color-shade: rgb(0 4 3 / 72%);
+ --color-backdrop: rgb(0 4 3 / 82%);
+ --color-dialogue-panel: #030607;
+ --color-dialogue-pink: #e99bb3;
+ --color-dialogue-cyan: #84ccd0;
+ --color-dialogue-text: #f4e3e1;
+ --color-dialogue-pink-glow: rgb(233 155 179 / 38%);
+ --color-dialogue-cyan-glow: rgb(132 204 208 / 28%);
+ --font-body: "Hospital Pixel", monospace;
+ --space-xs: 4px;
+ --space-sm: 8px;
+ --space-md: 16px;
+ --space-lg: 28px;
+}

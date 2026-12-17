@@ -1,0 +1,11 @@
+- generic [ref=e1]:
+  - main "폐병원 파노라마" [ref=e2]:
+    - generic "폐병원 360도 공간. 드래그나 방향키로 둘러봅니다. 촛불은 클릭 또는 숫자 1, 2, 3 키로 조작합니다. TV 클릭 또는 T 키로 화면을 확대하고 켭니다. TV 화면을 클릭할 때마다 1, 2, 3번 장면으로 넘어가며, 마지막 장면에서 병원으로 돌아갑니다. Escape로 바로 돌아갈 수 있고 전원 버튼 또는 Enter로 TV를 켜고 끕니다." [active] [ref=e3]
+    - alert [ref=e4]
+    - status [ref=e5]: 방 시점으로 돌아갑니다.
+  - navigation "공간 탐색" [ref=e9]:
+    - button "ABOUT" [ref=e10] [cursor=pointer]
+    - button "VEDIO" [ref=e11] [cursor=pointer]
+    - button "NOTE" [ref=e12] [cursor=pointer]
+    - button "철창 속 클로즈업" [ref=e13] [cursor=pointer]: "???"
+    - button "CONTACT" [ref=e14] [cursor=pointer]

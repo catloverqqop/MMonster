@@ -1,0 +1,4 @@
+[      -5ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://help.figma.com/hc/ko/articles/37611757713431:1
+[    2138ms] [WARNING] Allow attribute will take precedence over 'allowfullscreen'. @ https://decagon.ai/loaders/figma.js:66
+[    3035ms] [INFO] Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: "script-src 'self' 'nonce-MTE0ZGJlNzMtN2IwNS00MGI4LThmY2UtOWVlOThkYTMwOGU3' https://*.basistheory.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://challenges.cloudflare.com".
+ The policy is report-only, so the violation has been logged but no further action has been taken. @ https://decagon.ai/_next/static/immutable/chunks/142j5muini1lu.js:2

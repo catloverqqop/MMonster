@@ -1,0 +1,144 @@
+/* Hallmark · v2.0.0 · theme: custom · idea: "The original drawings are the entire screen" · vibe: "silent teal black low resolution hospital" · hero: full-screen interactive canvas · posture: Drenched · axes: dark/grotesk/neutral · imagery: five user originals */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 · weakest: E, originals have incompatible perspective; narrow common wall fades soften the seams. */
+@import url("tokens.css");
+html, body { overflow-x: clip; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #000; color: var(--color-ink); font: 400 16px/1.6 var(--font-body); scrollbar-color: var(--color-muted) var(--color-paper); }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+#room { position: relative; width: 100%; height: 100svh; height: 100dvh; isolation: isolate; overflow: clip; }
+#panorama { z-index:0; position: absolute; inset: 0; width: 100%; height: 100%; }
+
+#panorama { outline: none; opacity: 0; cursor: grab; touch-action: none; image-rendering: pixelated; }
+.ready #panorama { opacity: 1; }
+#panorama.dragging { cursor: grabbing; }
+.keyboard #panorama:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: clip; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+.credits[hidden] { display:none; }
+.audio-toggle {
+  position:fixed; top:max(16px,env(safe-area-inset-top)); right:max(16px,env(safe-area-inset-right));
+  z-index:40; display:grid; place-items:center; width:48px; height:48px; padding:0;
+  border:1px solid var(--color-border); border-radius:50%;
+  background:var(--color-control); color:var(--color-ink); opacity:.78;
+  backdrop-filter:blur(6px); cursor:pointer;
+}
+.audio-toggle:hover { opacity:1; }
+.audio-toggle:focus-visible { opacity:1; outline:2px solid var(--color-focus); outline-offset:3px; }
+.audio-toggle svg { width:24px; height:24px; }
+.audio-toggle .audio-waves { display:none; }
+.audio-toggle[aria-pressed="true"] .audio-waves { display:block; }
+.audio-toggle[aria-pressed="true"] .audio-muted { display:none; }
+.audio-waves,.audio-muted { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+@media(max-width:600px) { .audio-toggle { top:max(10px,env(safe-area-inset-top)); right:max(10px,env(safe-area-inset-right)); } }
+.exit-prompt[hidden] { display:none; }
+.exit-prompt {
+  position:fixed; inset:0; z-index:20; display:grid; place-items:end center;
+  padding:24px; background:transparent;
+}
+.exit-prompt-panel {
+  width:min(620px,100%); padding:22px; border:2px solid var(--color-dialogue-pink);
+  border-radius:3px; background:var(--color-dialogue-panel); color:var(--color-dialogue-text);
+  text-shadow:1px 0 var(--color-dialogue-pink),-1px 0 var(--color-dialogue-cyan);
+  box-shadow:0 0 0 1px var(--color-dialogue-cyan) inset,0 0 12px var(--color-dialogue-pink-glow),0 0 22px var(--color-dialogue-cyan-glow);
+}
+.exit-prompt-panel h2 { margin:0 0 10px; font:inherit; }
+.exit-prompt-panel p { margin:0; }
+.exit-prompt-actions { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:18px; }
+.exit-prompt-actions #exit-countdown { color:var(--color-dialogue-cyan); }
+.exit-prompt-actions button {
+  appearance:none; padding:9px 14px; border:1px solid var(--color-dialogue-cyan);
+  border-radius:2px; background:transparent; color:var(--color-dialogue-text); font:inherit; cursor:pointer;
+}
+.exit-prompt-actions button:hover,.exit-prompt-actions button:focus-visible { background:var(--color-dialogue-cyan-glow); outline:1px solid var(--color-dialogue-pink); }
+@media(max-width:600px){ .exit-prompt{padding:14px;} .exit-prompt-panel{padding:16px;} .exit-prompt-actions{align-items:flex-start;flex-direction:column;} }
+.credits { position:absolute; inset:0; z-index:2; overflow-y:auto; overflow-x:hidden; pointer-events:auto; padding:36vh 0 32vh; touch-action:pan-y; overscroll-behavior:contain; scrollbar-width:none; user-select:none; outline:none; background:rgba(0,3,5,.62); color:#fff; mask-image:linear-gradient(transparent 7%,#000 20%,#000 88%,transparent 100%); }
+.credits-roll { width:min(680px,88%); margin:0 auto; text-align:center; font-family:var(--font-body); font-size:clamp(17px,1.8vw,25px); line-height:2.1; letter-spacing:.04em; text-shadow:0 2px 10px #000; }
+.credits h2 { font:400 clamp(16px,1.5vw,21px)/1.5 var(--font-body); letter-spacing:.36em; margin:0 0 32px; }
+.credits p { white-space:pre-line; word-break:keep-all; overflow-wrap:break-word; margin:0 0 76px; }
+.credits .credits-subtitle { font-size:1.4em; margin-bottom:100px; }
+.credits .credits-end { margin-top:110px; font-size:.85em; letter-spacing:.12em; }
+@media(max-width:600px){ .credits p{margin-bottom:56px;} .credits .credits-subtitle{margin-bottom:72px;} }
+.credits::-webkit-scrollbar { display:none; }
+.credits.holding { cursor:ns-resize; }
+
+.gate-dialogue[hidden] { display:none; }
+.gate-dialogue {
+  position:absolute; z-index:4; width:max-content; min-width:min(240px,56vw); max-width:min(420px,74vw);
+  padding:14px 18px; border:2px solid var(--color-dialogue-pink); border-radius:3px;
+  background:var(--color-dialogue-panel); color:var(--color-dialogue-text);
+  appearance:none; text-align:left; cursor:pointer;
+  font:400 clamp(15px,2vw,24px)/1.45 var(--font-body);
+  text-shadow:1px 0 var(--color-dialogue-pink),-1px 0 var(--color-dialogue-cyan);
+  box-shadow:0 0 0 1px var(--color-dialogue-cyan) inset,0 0 12px var(--color-dialogue-pink-glow),0 0 22px var(--color-dialogue-cyan-glow);
+  pointer-events:auto; user-select:none;
+  animation:gate-dialogue-drift 3.6s ease-in-out infinite;
+}
+.gate-dialogue.medicine-tooltip { z-index:3; min-width:0; max-width:none; cursor:default; pointer-events:none; }
+.gate-dialogue.has-caret::after {
+  display:inline-block; margin-left:2px; color:var(--color-dialogue-cyan);
+  content:"▌"; text-shadow:0 0 6px var(--color-dialogue-cyan-glow);
+  animation:gate-dialogue-caret .8s steps(2,start) infinite;
+}
+.gate-dialogue:focus-visible { outline:2px solid var(--color-focus); outline-offset:4px; }
+@keyframes gate-dialogue-drift {
+  0%,100% { transform:translate(-50%,-100%) translateY(0); }
+  50% { transform:translate(-50%,-100%) translateY(-10px); }
+}
+@keyframes gate-dialogue-caret {
+  to { visibility:hidden; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .gate-dialogue.has-caret::after { animation:none; }
+}
+.prescription-choice[hidden],.medicine-handoff[hidden] { display:none; }
+.prescription-choice {
+  position:fixed; z-index:20; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:min(440px,calc(100% - 36px)); padding:22px;
+  border:2px solid var(--color-dialogue-pink); border-radius:3px;
+  background:var(--color-dialogue-panel); color:var(--color-dialogue-text);
+  text-align:center; font:400 18px/1.5 var(--font-body);
+  text-shadow:1px 0 var(--color-dialogue-pink),-1px 0 var(--color-dialogue-cyan);
+  box-shadow:0 0 0 1px var(--color-dialogue-cyan) inset,0 0 12px var(--color-dialogue-pink-glow),0 0 22px var(--color-dialogue-cyan-glow);
+}
+.prescription-choice p { margin:0 0 12px; }
+.prescription-choice #prescription-medicine { color:var(--color-dialogue-cyan); font-size:1.25em; }
+.prescription-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:20px; }
+.prescription-actions button {
+  appearance:none; padding:9px 14px; border:1px solid var(--color-dialogue-cyan);
+  border-radius:2px; background:transparent; color:var(--color-dialogue-text);
+  font:inherit; cursor:pointer;
+}
+.prescription-actions button:hover,.prescription-actions button:focus-visible { background:var(--color-dialogue-cyan-glow); outline:1px solid var(--color-dialogue-pink); }
+.medicine-handoff { position:fixed; inset:0; z-index:12; pointer-events:none; }
+.screen-cracks { position:absolute; inset:0; width:100%; height:100%; overflow:visible; opacity:0; }
+.medicine-handoff.is-wrong .screen-cracks { animation:screen-crack 1.5s ease-out both; }
+.screen-cracks path {
+  fill:none; stroke:#d9e8e4; stroke-width:3; stroke-linecap:round; stroke-linejoin:round;
+  vector-effect:non-scaling-stroke; filter:drop-shadow(0 0 5px #bde8ed);
+}
+@keyframes screen-crack {
+  0% { opacity:0; }
+  12%,72% { opacity:.9; }
+  100% { opacity:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .medicine-handoff.is-wrong .screen-cracks { animation-duration:1ms; }
+}
+
+@font-face {font-family:"Hospital Pixel";src:url("assets/fonts/neodgm.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block;}
+#title-screen {position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(30px,5vh,60px);opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;transform:translateZ(0);}
+.ready #title-screen {opacity:1;visibility:visible;}
+.entered #title-screen {opacity:0;visibility:hidden;pointer-events:none;}
+#title-screen[hidden] {display:none;}
+#title-screen button {appearance:none;border:0;padding:0;background:none;color:#fff;font-family:var(--font-body);font-weight:400;cursor:pointer;text-shadow:0 2px 10px #0008;}
+#monster-title {font-size:clamp(64px,17vw,220px);line-height:1;letter-spacing:-.04em;transform:scaleX(.8) scaleY(1.24);}
+#entrance {font-size:clamp(24px,3.5vw,46px);line-height:1.2;}
+#title-screen button:hover {color:#d8f4ef;}
+#title-screen button:focus-visible {outline:1px dashed #fff;outline-offset:14px;}
+#title-effect {position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;image-rendering:pixelated;}
+#title-effect[hidden] {display:none;}
+body:not(.entered) #panorama {cursor:default;}
+.credits {cursor:pointer;}
+@media(prefers-reduced-motion:reduce){#title-screen{transition:none;}}
+

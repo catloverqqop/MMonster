@@ -1,0 +1,6 @@
+[     451ms] [WARNING] Unrecognized feature: 'ambient-light-sensor'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     452ms] [WARNING] Unrecognized feature: 'vr'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     561ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     661ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[    1087ms] [LOG] %c * Tone.js v15.0.2 *  background: #000; color: #fff @ https://cdn.jsdelivr.net/npm/p5.sound@0.4.1/dist/p5.sound.min.js:7
+[    2345ms] [LOG] Card image loaded @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2

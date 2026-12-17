@@ -1,0 +1,50 @@
+[     470ms] [WARNING] Unrecognized feature: 'ambient-light-sensor'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     470ms] [WARNING] Unrecognized feature: 'vr'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     581ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     681ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     933ms] [WARNING] W1217 09:40:23.449000 1878064 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default. @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[     952ms] [LOG] I1217 09:40:23.469000 1878064 gl_context.cc:374] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[     953ms] [WARNING] W1217 09:40:23.469000 1878064 gl_context.cc:1060] OpenGL error checking is disabled @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[     953ms] [LOG] Graph successfully started running. @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[     953ms] [LOG] ✅ FaceLandmarker ready @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[    1119ms] [ERROR] NotAllowedError: Permission denied by system @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[    9053ms] [WARNING] Unrecognized feature: 'ambient-light-sensor'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[    9053ms] [WARNING] Unrecognized feature: 'vr'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[    9159ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[    9260ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[    9472ms] [WARNING] W1217 09:40:31.988000 1878064 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default. @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[    9494ms] [LOG] I1217 09:40:32.010000 1878064 gl_context.cc:374] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[    9494ms] [WARNING] W1217 09:40:32.010000 1878064 gl_context.cc:1060] OpenGL error checking is disabled @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[    9494ms] [LOG] Graph successfully started running. @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[    9494ms] [LOG] ✅ FaceLandmarker ready @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   12339ms] [ERROR] NotAllowedError: Permission denied by system @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   21445ms] [WARNING] Unrecognized feature: 'ambient-light-sensor'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[   21445ms] [WARNING] Unrecognized feature: 'vr'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[   21550ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[   21649ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[   21851ms] [WARNING] W1217 09:40:44.368000 1878064 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default. @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   21869ms] [LOG] I1217 09:40:44.385000 1878064 gl_context.cc:374] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   21869ms] [WARNING] W1217 09:40:44.385000 1878064 gl_context.cc:1060] OpenGL error checking is disabled @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   21869ms] [LOG] Graph successfully started running. @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   21869ms] [LOG] ✅ FaceLandmarker ready @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   21988ms] [ERROR] NotAllowedError: Permission denied by system @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   24625ms] [WARNING] Unrecognized feature: 'ambient-light-sensor'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[   24625ms] [WARNING] Unrecognized feature: 'vr'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[   24732ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[   24832ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[   25029ms] [WARNING] W1217 09:40:47.545000 1878064 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default. @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   25046ms] [LOG] I1217 09:40:47.563000 1878064 gl_context.cc:374] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   25047ms] [WARNING] W1217 09:40:47.563000 1878064 gl_context.cc:1060] OpenGL error checking is disabled @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   25047ms] [LOG] Graph successfully started running. @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   25047ms] [LOG] ✅ FaceLandmarker ready @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   26238ms] [ERROR] NotAllowedError: Permission denied by system @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   30649ms] [WARNING] Unrecognized feature: 'ambient-light-sensor'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[   30649ms] [WARNING] Unrecognized feature: 'vr'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[   30754ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[   30854ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[   31053ms] [WARNING] W1217 09:40:53.569000 1878064 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default. @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   31070ms] [LOG] I1217 09:40:53.586000 1878064 gl_context.cc:374] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   31070ms] [WARNING] W1217 09:40:53.587000 1878064 gl_context.cc:1060] OpenGL error checking is disabled @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   31071ms] [LOG] Graph successfully started running. @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   31071ms] [LOG] ✅ FaceLandmarker ready @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[   36205ms] [ERROR] NotAllowedError: Permission denied by system @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2

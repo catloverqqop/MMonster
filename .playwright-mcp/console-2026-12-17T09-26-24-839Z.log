@@ -1,0 +1,12 @@
+[      16ms] [INFO] Slow network is detected. See https://www.chromestatus.com/feature/5636954674692096 for more details. Fallback font will be used while loading: https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2 @ https://editor.p5js.org/catloverqqop/full/zAuC26Ltl:1
+[     482ms] [WARNING] Unrecognized feature: 'ambient-light-sensor'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     482ms] [WARNING] Unrecognized feature: 'vr'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     589ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     689ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     790ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[    1033ms] [WARNING] W1217 09:26:25.870000 1878064 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default. @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[    1051ms] [LOG] I1217 09:26:25.889000 1878064 gl_context.cc:374] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[    1051ms] [WARNING] W1217 09:26:25.890000 1878064 gl_context.cc:1060] OpenGL error checking is disabled @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[    1052ms] [LOG] Graph successfully started running. @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[    1052ms] [LOG] ✅ FaceLandmarker ready @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[    1135ms] [ERROR] NotAllowedError: Permission denied by system @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2

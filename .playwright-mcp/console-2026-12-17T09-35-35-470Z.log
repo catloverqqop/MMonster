@@ -1,0 +1,11 @@
+[     505ms] [WARNING] Unrecognized feature: 'ambient-light-sensor'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     505ms] [WARNING] Unrecognized feature: 'vr'. @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     612ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     712ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[     813ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://preview.p5js.org') does not match the recipient window's origin ('https://editor.p5js.org'). @ https://editor.p5js.org/app.9726d06ba3734e7e4b1b.js:2
+[    1054ms] [WARNING] W1217 09:35:36.523000 1878064 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default. @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[    1073ms] [LOG] I1217 09:35:36.543000 1878064 gl_context.cc:374] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[    1074ms] [WARNING] W1217 09:35:36.543000 1878064 gl_context.cc:1060] OpenGL error checking is disabled @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[    1074ms] [LOG] Graph successfully started running. @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[    1075ms] [LOG] ✅ FaceLandmarker ready @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
+[    1170ms] [ERROR] NotAllowedError: Permission denied by system @ https://preview.p5js.org/previewScripts.97f5273b39ec779ed447.js:2
