@@ -36,7 +36,9 @@
         <path d="M470 320 450 300 442 278 M327 312 312 280 275 270 M240 325 220 350 180 360 M152 344 145 380 110 400 M610 300 592 280 578 250 M738 250 748 215 780 200 M880 240 900 210 930 205 M690 460 720 435 760 420 M778 512 810 490 832 520 M860 565 890 540 914 575 M580 490 620 480 650 470 M422 530 398 500 365 505 M250 482 240 455 210 440 M125 565 100 540 75 570" />
       </svg>
     </div>
-    <input id="gate-dialogue-input" class="sr-only" type="text" tabindex="-1" aria-label="말풍선에 입력" autocomplete="off" spellcheck="false">
+    <form id="gate-dialogue-form" hidden>
+      <input id="gate-dialogue-input" class="gate-dialogue-input" type="text" enterkeyhint="send" inputmode="text" aria-label="말풍선에 입력" autocomplete="off" spellcheck="false">
+    </form>
     <section id="credits" class="credits" tabindex="0" aria-label="소개 글. 스크롤하여 읽습니다. 길게 누르는 동안 자동 스크롤됩니다. 짧게 클릭하거나 Escape 또는 같은 메뉴를 눌러 돌아갑니다." hidden><div class="credits-roll"></div></section>
     <p id="error" class="sr-only" role="alert"></p>
     <p id="lighting-status" class="sr-only" role="status" aria-live="polite"></p>

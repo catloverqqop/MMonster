@@ -11,6 +11,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const keys=new Set(), raycaster=new THREE.Raycaster(), ndc=new THREE.Vector2();
 const gateDialogue=document.getElementById('gate-dialogue'),gateDialoguePoint=new THREE.Vector3();
 const medicineTooltip=document.getElementById('medicine-tooltip');
+const gateDialogueForm=document.getElementById('gate-dialogue-form');
 const gateDialogueInput=document.getElementById('gate-dialogue-input');
 const exitPrompt=document.getElementById('exit-prompt');
 const exitCountdownText=document.getElementById('exit-countdown');
@@ -116,6 +117,7 @@ function beginGateSession(){
       gateDialogueInput.value=session.draft??'';
       gateDialogueInput.disabled=gateDialogueMode!=='input';
       gateDialogue.textContent=session.treated?session.extraTurns.at(-1)?.monster??gateDialogueText:session.messages.at(-1)?.content??gateDialogueText;
+      gateDialogueForm.hidden=gateDialogueMode!=='input';
       return;
     }
   }catch(error){
@@ -129,6 +131,7 @@ function beginGateSession(){
   gateSession={creatureIndex:gateDialogueCreatureIndex,profileId:profile.id,messages:[],extraTurns:[],treated:false,startedAt:null};
   gateDialogueMode='intro';gateDialogueInput.value='';gateDialogueInput.disabled=false;
   gateDialogue.textContent=gateDialogueText;
+  gateDialogueForm.hidden=false;
   storeGateSession();
 }
 function resetGateDialogue(){
@@ -146,6 +149,7 @@ function resetGateDialogue(){
   }
   gateDialogueInput.value='';
   gateDialogueInput.disabled=false;
+  gateDialogueForm.hidden=true;
   if(document.activeElement===gateDialogueInput)gateDialogueInput.blur();
   gateDialogue.classList.remove('has-caret','is-thinking');
   gateDialogue.textContent=gateDialogueText;gateDialogue.hidden=true;
@@ -167,6 +171,7 @@ function finishGateDialogueErase(){
   clearInterval(gateDialogueEraseTimer);gateDialogueEraseTimer=null;
   gateDialogue.textContent='';
   gateDialogueMode='input';gateDialogueInput.disabled=false;
+  gateDialogueForm.hidden=false;
   gateDialogueInput.focus({preventScroll:true});
 }
 function typeGateDialogue(text){
@@ -198,6 +203,7 @@ async function submitGateDialogue(){
   gateDialogueStartedAt??=new Date().toISOString();
   gateDialogueConversation.push({role:'user',content:prompt});
   gateDialogueInput.value='';gateDialogueInput.disabled=true;
+  gateDialogueForm.hidden=true;
   storeGateSession();
   if(!gateDialogueConversation.some(message=>message.role==='assistant')){
     const answer=profile.opening;
@@ -213,6 +219,8 @@ async function submitGateDialogue(){
   document.getElementById('lighting-status').textContent='로컬 AI가 답변을 생각하고 있습니다.';
   const controller=new AbortController();
   gateDialogueRequest=controller;
+  let timedOut=false;
+  const timeout=setTimeout(()=>{timedOut=true;controller.abort();},20000);
   try{
     const response=await fetch('http://127.0.0.1:11434/api/chat',{
       method:'POST',
@@ -237,22 +245,22 @@ async function submitGateDialogue(){
     gateDialogueConversation.push({role:'assistant',content:answer});
     storeGateSession();saveGateConversation();
     if(gateDialogueRequest===controller)gateDialogueRequest=null;
+    clearTimeout(timeout);
     gateDialogue.textContent='';
     document.getElementById('lighting-status').textContent='답변이 도착했습니다. 말풍선을 클릭하면 다음 말을 입력할 수 있습니다.';
     typeGateDialogue(answer);
   }catch(error){
-    if(controller.signal.aborted)return;
+    clearTimeout(timeout);
+    if(controller.signal.aborted&&!timedOut)return;
     console.error('로컬 AI 대화 요청 실패:',error);
     if(gateDialogueRequest===controller)gateDialogueRequest=null;
-    gateDialogueConversation.pop();
-    storeGateSession();
-    gateDialogueMode='input';gateDialogueInput.disabled=false;
-    gateDialogueInput.value=prompt;gateDialogue.textContent=prompt;
-    storeGateSession();
-    gateDialogue.classList.remove('is-thinking');gateDialogue.classList.add('has-caret');
-    document.getElementById('lighting-status').textContent='로컬 AI 연결에 실패했습니다. Ollama 실행 상태를 확인한 뒤 Enter로 다시 시도하세요.';
-    gateDialogueInput.focus({preventScroll:true});
-    gateDialogueInput.setSelectionRange(prompt.length,prompt.length);
+    const answer=profile.deflection;
+    gateDialogueConversation.push({role:'assistant',content:answer});
+    storeGateSession();saveGateConversation();
+    gateDialogue.textContent='';
+    gateDialogue.classList.remove('is-thinking');
+    document.getElementById('lighting-status').textContent='로컬 AI 연결에 실패했습니다. 기본 대화로 진행합니다.';
+    typeGateDialogue(answer);
   }
 }
 function placeGateDialogue(){
@@ -425,6 +433,17 @@ gateDialogue.addEventListener('click',()=>{
   if(gateSession?.treated)return;
   if(gateDialogueMode==='intro'||gateDialogueMode==='response')eraseGateDialogue();
   else if(gateDialogueMode==='input')gateDialogueInput.focus({preventScroll:true});
+});
+gateDialogueForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  void submitGateDialogue();
+});
+gateDialogueInput.addEventListener('keydown',event=>{
+  if(event.key==='Enter'&&!event.isComposing){
+    event.preventDefault();
+    event.stopPropagation();
+    void submitGateDialogue();
+  }
 });
 gateDialogueInput.addEventListener('input',()=>{
   if(gateDialogueMode==='input'){gateDialogue.textContent=gateDialogueInput.value;storeGateSession();}
