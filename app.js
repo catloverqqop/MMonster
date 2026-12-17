@@ -23,6 +23,16 @@ const gateNotesResetKey='monster-gate-notes-reset-v1';
 const prescriptionChoice=document.getElementById('prescription-choice');
 const prescriptionMedicine=document.getElementById('prescription-medicine');
 const medicineHandoff=document.getElementById('medicine-handoff');
+function getOllamaBaseUrl(){
+  let host='';
+  try{host=localStorage.getItem('monster-ollama-host-v1')||'';}catch(error){console.warn('Ollama 연결 주소를 불러오지 못했습니다:',error);}
+  if(!host){
+    const currentHost=window.location.hostname;
+    host=(currentHost==='localhost'||currentHost==='127.0.0.1')?'127.0.0.1':currentHost;
+  }
+  host=host.trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'');
+  return host?`http://${host}:11434`:'http://127.0.0.1:11434';
+}
 let renderer,world,camera,ready=false,yaw=0,pitch=0,fov=70;
 let pointer=null,startX=0,startY=0,lastX=0,lastY=0,lastPointerTime=0,moved=0;
 let edgeX=0,edgeY=0,velocityX=0,velocityY=0,dragVX=0,dragVY=0;
@@ -222,7 +232,8 @@ async function submitGateDialogue(){
   let timedOut=false;
   const timeout=setTimeout(()=>{timedOut=true;controller.abort();},20000);
   try{
-    const response=await fetch('http://127.0.0.1:11434/api/chat',{
+    const ollamaBaseUrl=getOllamaBaseUrl();
+    const response=await fetch(`${ollamaBaseUrl}/api/chat`,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       signal:controller.signal,
